@@ -35,6 +35,19 @@ export interface AppDeps {
  * the app, and frames only in Wix's dashboard (Wix shows dashboard pages in an iframe on these hosts).
  */
 /** Where browsers report what the policy blocked: Supertext Plugin Health. */
+/** RFC 9116 security contact (/.well-known/security.txt). */
+export function securityTxt(appUrl: string): string {
+  return [
+    'Contact: https://github.com/Supertext/Wix-Supertext-Translation/security/advisories/new',
+    'Contact: mailto:support@supertext.com',
+    'Expires: 2027-11-28T00:00:00.000Z',
+    'Preferred-Languages: en, de, fr, it',
+    'Policy: https://github.com/Supertext/Wix-Supertext-Translation/blob/main/SECURITY.md',
+    ...(appUrl ? [`Canonical: ${appUrl}/.well-known/security.txt`] : []),
+    '',
+  ].join('\n');
+}
+
 export const CSP_REPORT_URL = 'https://pluginhealth.supertext.com/api/v1/csp-report';
 
 export const CONTENT_SECURITY_POLICY = [
@@ -106,6 +119,10 @@ export function createApp(deps: AppDeps) {
   });
 
   app.get('/health', (c) => c.text('ok'));
+  // Where to report a vulnerability (RFC 9116). Refresh Expires every year (the monthly security check reminds).
+  app.get('/.well-known/security.txt', (c) =>
+    c.text(securityTxt(config.appUrl), 200, { 'Cache-Control': 'public, max-age=86400' }),
+  );
 
   /** The signed instance of a page request (query or form), or a "reload" page. */
   const pageAuth = (c: Context, signed: string | undefined): { instance: AppInstance; signed: string } | Response => {
