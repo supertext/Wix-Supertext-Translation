@@ -1,5 +1,7 @@
 # Supertext Translation for Wix
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17917/badge)](https://www.bestpractices.dev/projects/17917)
+
 Translate your Wix site's content with [Supertext](https://www.supertext.com) AI, right from the Wix dashboard: Wix Stores products and categories, Wix Blog posts and other content that Wix Multilingual can translate. Pick the items and the languages, click **Translate with Supertext**, and review the result in Wix's Translation Manager.
 
 ![Demo: a product picked on the Translate with Supertext page, German ticked, Translate 1 item with Supertext, and the product translated into German in Wix Multilingual](docs/images/demo.gif)
@@ -109,6 +111,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=wix): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
