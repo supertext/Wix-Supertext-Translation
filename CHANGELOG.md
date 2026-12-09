@@ -4,6 +4,8 @@ All notable changes to Supertext Translation for Wix.
 
 ## Unreleased
 
+- Changed: Hono 5 (was 4.13.23), @hono/node-server 2.1.11, node-html-parser 9.0.17.
+
 ### Security
 
 - Security: `/.well-known/security.txt` says where to report a vulnerability (RFC 9116).
