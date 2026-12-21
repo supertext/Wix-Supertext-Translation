@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PLUGIN_NAME, Reporting, siteUrlOf } from '../src/reporting.js';
+import { PLUGIN_SLUG, Reporting, siteUrlOf } from '../src/reporting.js';
 import { MemoryStore } from '../src/store/store.js';
 import { SDK_VERSION } from '../src/supertext/index.js';
 import { createSupertextStandin } from './standin/supertext.js';
@@ -63,7 +63,7 @@ describe('reporting glue', () => {
       schema: 1,
       event: 'installed',
       site_url: 'https://www.chocolate-demo.example/',
-      plugin: { name: PLUGIN_NAME },
+      plugin: { name: PLUGIN_SLUG },
       system: { name: 'Wix' },
       runtime: { name: 'Node.js' },
       api_key_configured: true,

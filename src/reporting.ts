@@ -34,6 +34,8 @@ import type { SiteInfo } from './wix/client.js';
 
 /** The GitHub repository name: the center reads the latest release from it. */
 export const PLUGIN_NAME = 'Wix-Supertext-Translation';
+/** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+export const PLUGIN_SLUG = 'wix-supertext-translation';
 export const SYSTEM_NAME = 'Wix';
 
 export type ReportAction = 'afterSettingsSaved' | 'onRequest' | 'authenticationFailed' | 'testConnection';
@@ -186,7 +188,7 @@ export class Reporting {
       // Without a site URL the key is still checked, but nothing is reported.
       enabled: siteUrl !== null && this.enabled(settings),
       siteUrl: siteUrl ?? '',
-      plugin: { name: PLUGIN_NAME, version: VERSION || '0.0.0' },
+      plugin: { name: PLUGIN_SLUG, version: VERSION || '0.0.0' },
       system: { name: SYSTEM_NAME },
       sdkVersion: SDK_VERSION,
       callbackUrl: null, // hosted app: no ping endpoint
