@@ -8,7 +8,8 @@ All notable changes to Supertext Translation for Wix.
 
 - Version reports and the ping answer name the plugin by its slug, `wix-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Wix-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 
-- Changed: Hono 5.0.3 (was 4.13.23), @hono/node-server 2.1.13, node-html-parser 9.0.22.
+- Changed: Hono 5.0.5 (was 4.13.23), @hono/node-server 2.1.13, node-html-parser 9.0.22; TypeScript 7.1.2, Playwright 1.66.1; the Docker image's Node.js 26 base image refreshed; security scans with Semgrep 1.190.0 and OWASP ZAP 2.17.1.
+- Changed: Supertext SDK 0.8.3 (was 0.7.0): HTML imports of translation files accept a link or image address that is unchanged from the source; trimming of error texts no longer uses regular expressions. No other change for sites.
 
 ### Security
 
